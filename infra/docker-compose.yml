@@ -1,0 +1,26 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: infra/api.Dockerfile
+    environment:
+      MEDSIGHT_STORAGE_DIR: /app/data/storage
+      MEDSIGHT_MAX_UPLOAD_MB: ${MEDSIGHT_MAX_UPLOAD_MB:-256}
+      MEDSIGHT_MAX_VOXELS: ${MEDSIGHT_MAX_VOXELS:-80000000}
+      MEDSIGHT_ALLOWED_ORIGINS: ${MEDSIGHT_ALLOWED_ORIGINS:-http://localhost:8080}
+    volumes:
+      - medsight-data:/app/data/storage
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: infra/frontend.Dockerfile
+    ports:
+      - "${MEDSIGHT_FRONTEND_PORT:-8080}:8080"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  medsight-data:

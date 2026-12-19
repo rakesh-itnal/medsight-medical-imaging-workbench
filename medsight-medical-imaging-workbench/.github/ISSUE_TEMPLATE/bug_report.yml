@@ -1,0 +1,21 @@
+name: Bug report
+description: Report a reproducible issue using synthetic data.
+body:
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour and logs
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps (synthetic data only)
+    validations:
+      required: true

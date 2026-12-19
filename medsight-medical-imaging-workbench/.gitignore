@@ -1,0 +1,38 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local configuration and data
+.env
+.env.*
+!.env.example
+data/storage/
+data/processed/
+data/experiments/*
+!data/experiments/.gitkeep
+data/demo/*
+!data/demo/.gitkeep
+*.nii
+*.nii.gz
+*.npy
+*.npz
+*.pth
+*.pt
+*.onnx
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS and IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
